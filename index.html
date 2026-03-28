@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayush Wadalkar | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f0f0f;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.7);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00bcd4;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 110px 20px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #ccc;
+            margin: 10px 0;
+            max-width: 900px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            margin: 10px;
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid rgba(0, 188, 212, 0.35);
+            border-radius: 8px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 188, 212, 0.12);
+        }
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        section p {
+            color: #cfcfcf;
+            max-width: 980px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Cards / grids */
+        .grid {
+            max-width: 1100px;
+            margin: 28px auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            padding: 0 10px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.2s ease, border 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 188, 212, 0.35);
+        }
+
+        .card h3 {
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #cfcfcf;
+            margin: 8px 0 12px;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 8px;
+            margin-right: 12px;
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Lists */
+        .list {
+            max-width: 980px;
+            margin: 22px auto 0;
+            text-align: left;
+            color: #cfcfcf;
+            line-height: 1.7;
+            padding: 0 10px;
+        }
+
+        .list ul {
+            margin-top: 10px;
+            padding-left: 18px;
+        }
+
+        .list li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #111;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 18px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                margin-top: 10px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <nav id="navbar">
+        <div class="logo">Ayush</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <h1>Ayush Wadalkar</h1>
+        <p>Full Stack Developer | React • Node.js • Express.js • MongoDB | Pune, India</p>
+
+        <div class="social-links">
+            <a href="https://ayushjsgsap.ccbp.tech/" target="_blank" rel="noreferrer">Portfolio Live</a>
+            <a href="https://github.com/ayush123141" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/ayushwadalkar" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <h2>About Me</h2>
+        <p>
+            Full Stack Developer skilled in creating responsive and scalable applications using React, Node.js,
+            Express.js, and MongoDB. Strong foundation in Java, Python, and Data Structures (C++), with experience in
+            API development, authentication, and UI engineering.
+        </p>
+    </section>
+
+    <section id="skills" class="reveal">
+        <h2>Skills</h2>
+        <div class="list">
+            <ul>
+                <li>React, Node.js, Express.js, MongoDB, MySQL</li>
+                <li>JavaScript, HTML, CSS, Java, Python, C++</li>
+                <li>JWT Authentication, REST APIs, Git & GitHub</li>
+                <li>Postman, Docker (Basics), AWS (Basics), Agile</li>
+                <li>UI/UX collaboration, debugging, performance optimization</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="projects" class="reveal">
+        <h2>Projects</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Insight-Erp</h3>
+                <p>AI-Powered Institutional Report Automation & 3-Tier Approval Ecosystem</p>
+                <a href="https://insight-erp.vercel.app/" target="_blank" rel="noreferrer">Live</a>
+                <a href="https://github.com/Ayush123141/insight-erp" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+            <div class="card">
+                <h3>SoundCrafta</h3>
+                <p>Modern web app experience built with a clean UI and scalable structure.</p>
+                <a href="https://soundcrafta.lovable.app/" target="_blank" rel="noreferrer">Live</a>
+                <a href="https://github.com/ayush123141/SoundCrafta" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+
+            <div class="card">
+                <h3>Turf Together</h3>
+                <p>Turf booking platform for discovering turfs and managing slot bookings.</p>
+                <a href="https://turftogether.lovable.app/" target="_blank" rel="noreferrer">Live</a>
+            </div>
+
+            <div class="card">
+                <h3>Pro Task Manager</h3>
+                <p>Task management project with structured UI and interactive experience.</p>
+                <a href="https://github.com/ayush123141/TASK-MANAGER" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+
+            <div class="card">
+                <h3>Habit Tracker Pro</h3>
+                <p>Web-based habit tracking project with a simple, responsive interface.</p>
+                <a href="https://github.com/ayush123141/habit-tracker-pro" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+
+            <div class="card">
+                <h3>Birthday Web Page</h3>
+                <p>A themed static page built with HTML and CSS.</p>
+                <a href="https://github.com/ayush123141/BirthdayWebPage" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+
+            <div class="card">
+                <h3>Career Will</h3>
+                <p>Static website project focusing on layout, typography, and responsive design.</p>
+                <a href="https://github.com/ayush123141/Career-will" target="_blank" rel="noreferrer">Repo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="reveal">
+        <h2>Education & Certifications</h2>
+
+        <div class="list">
+            <ul>
+                <li>B.E. in Computer Engineering — JSPM’s Jayawantrao Sawant College of Engineering (2024–2028)</li>
+                <li>Associate of Science — Brijlal Biyani Science Junior College, Amravati</li>
+            </ul>
+
+            <ul style="margin-top:14px;">
+                <li>Full Stack Developer — NxtWave CCBP 4.0</li>
+                <li>Data Structures & Algorithms (C++) — NxtWave</li>
+                <li>Python for Everybody — Coursera</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <h2>Contact</h2>
+        <p>Email: ayushwadalkar613@gmail.com</p>
+        <p>
+            GitHub:
+            <a href="https://github.com/ayush123141" target="_blank" rel="noreferrer" style="color:#00bcd4;">
+                github.com/ayush123141
+            </a>
+        </p>
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/ayushwadalkar" target="_blank" rel="noreferrer" style="color:#00bcd4;">
+                linkedin.com/in/ayushwadalkar
+            </a>
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 Ayush Wadalkar. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // Particles: same as your original (scattered + independent, no linking lines)
+        particlesJS("particles-js", {
+            particles: {
+                number: {
+                    value: 100,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: "#ffffff"
+                },
+                shape: {
+                    type: "circle"
+                },
+                opacity: {
+                    value: 0.5,
+                    random: true
+                },
+                size: {
+                    value: 3,
+                    random: true
+                },
+                line_linked: {
+                    enable: false
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out"
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: {
+                        enable: true,
+                        mode: "repulse"
+                    },
+                    onclick: {
+                        enable: true,
+                        mode: "push"
+                    },
+                    resize: true
+                },
+                modes: {
+                    repulse: {
+                        distance: 100
+                    },
+                    push: {
+                        particles_nb: 4
+                    }
+                }
+            },
+            retina_detect: true
+        });
+
+        // GSAP animations (same style as your original)
+        gsap.from("#navbar", {
+            y: -100,
+            opacity: 0,
+            duration: 1
+        });
+
+        gsap.from("#hero h1", {
+            y: 50,
+            opacity: 0,
+            duration: 1.2,
+            delay: 0.3
+        });
+        gsap.from("#hero p", {
+            y: 30,
+            opacity: 0,
+            duration: 1,
+            delay: 0.5
+        });
+
+        gsap.from(".social-links a", {
+            y: 20,
+            opacity: 0,
+            duration: 1,
+            delay: 0.8,
+            stagger: 0.2
+        });
+
+        gsap.utils.toArray(".reveal").forEach(section => {
+            gsap.from(section, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1
+            });
+        });
+    </script>
+</body>
+
+</html>
